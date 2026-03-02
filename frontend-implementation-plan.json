@@ -1,0 +1,24 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add 'Developed by Rounak' credit to Profile screen footer",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "summary": "Add 'Developed by Rounak' text label at the bottom of the Profile screen footer area",
+      "acceptanceCriteria": [
+        "The text 'Developed by Rounak' is visible at the bottom of the Profile screen.",
+        "The text is styled consistently with the app's existing theme (soft pastel palette, Nunito font, appropriate muted color).",
+        "The label does not overlap or obscure any existing Profile screen content or the bottom navigation bar.",
+        "The credit text is present in both light and dark mode."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/profile/ProfileScreen.tsx",
+          "operation": "modify",
+          "description": "Add a footer section at the bottom of the ProfileScreen component containing the text 'Developed by Rounak'. Style it using Tailwind classes consistent with the app's soft pastel theme (text-muted-foreground for color, Nunito font inherited from global styles). Place it below all existing profile content (stats grid, settings list, logout button) with appropriate spacing (mt-8 or similar) to prevent overlap with the bottom navigation bar. Ensure the text is centered and has sufficient padding-bottom (pb-20 or pb-24) to avoid being obscured by the fixed bottom navigation. The styling should work correctly in both light and dark modes using the existing CSS custom properties."
+        }
+      ]
+    }
+  ]
+}

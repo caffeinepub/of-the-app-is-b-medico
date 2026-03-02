@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "B. Medico is a professional Flutter/Firebase Android medicine tracking app targeting all age groups (especially elderly). Features: email/phone OTP auth, multi-device family sync, medicine management with dose fractions (1, 1/2, 1/3, 1/4), auto tablet-count calculations, local offline reminders, FCM cloud sync, smart pill scanner with AI tablet counting + OCR, weekly PDF reports, history with cycle restart, emergency SMS alerts (hardcoded contact 7980442821), dark mode, large readable fonts, minimal UI, <30MB APK target.",
+  "architectural_notes": [
+    "Flutter (Android) + Firebase: Firestore (collections: Users, Medicines, DoseLogs, Reports, History), Firebase Auth, FCM",
+    "Local notifications (flutter_local_notifications) for offline reminders; FCM for cloud sync triggers",
+    "Smart Pill Scanner: on-device or cloud ML for circular shape detection + OCR (e.g., Google ML Kit)",
+    "PDF generation via pdf/printing Flutter packages; sharable via share_plus",
+    "Hardcoded emergency SMS contact: 7980442821; SMS sent via telephony/SMS plugin on 3 consecutive missed doses",
+    "Target APK size <30MB; dark mode support; large fonts; soft color palette for elderly UX"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-build-a-full-authentication-system-allowing-users-to-sign-up-and-log-in-using-email-password-display-appropriate-error-messages-for-invalid-credentials-store-user-profile-data-name-email-emergency-contact-in-the-backend-under-a-users-collection",
+      "title": "Build a full authentication system allowing users to sign up and log in using email/password. Display appropriate error messages for invalid credentials. Store user profile data (name, email, emergency contact) in the backend under a Users collection.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-medicine-management-users-can-add-a-medicine-by-entering-the-medicine-name-optionally-uploading-a-medicine-photo-entering-total-tablet-count-in-the-strip-selecting-intake-per-dose-1-1-2-1-3-or-1-4-as-fixed-options-choosing-how-many-times-per-day-the-medicine-is-taken-and-setting-reminder-times-the-backend-must-automatically-calculate-how-many-days-the-strip-will-last-total-tablets-intake-fraction-doses-per-day-and-persist-this-in-the-medicines-collection",
+      "title": "Implement medicine management: users can add a medicine by entering the medicine name, optionally uploading a medicine photo, entering total tablet count in the strip, selecting intake per dose (1, 1/2, 1/3, or 1/4 as fixed options), choosing how many times per day the medicine is taken, and setting reminder times. The backend must automatically calculate how many days the strip will last (total tablets ÷ (intake fraction × doses per day)) and persist this in the Medicines collection.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-dose-logging-when-a-reminder-fires-present-three-action-options-taken-take-now-and-skip-if-taken-or-take-now-is-selected-log-the-dose-in-doselogs-reduce-the-remaining-tablet-count-by-the-dose-fraction-and-update-streak-if-skip-is-selected-record-the-dose-as-missed-in-doselogs-and-update-the-consecutive-miss-counter",
+      "title": "Implement dose logging: when a reminder fires, present three action options — Taken, Take Now, and Skip. If Taken or Take Now is selected, log the dose in DoseLogs, reduce the remaining tablet count by the dose fraction, and update streak. If Skip is selected, record the dose as missed in DoseLogs and update the consecutive-miss counter.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-local-offline-reminders-using-the-device-s-local-notification-system-each-reminder-must-display-the-medicine-name-and-medicine-image-if-available-reminders-must-fire-even-when-the-device-is-offline-when-connectivity-is-restored-dose-log-data-must-sync-automatically-to-the-backend",
+      "title": "Implement local offline reminders using the device's local notification system. Each reminder must display the medicine name and medicine image (if available). Reminders must fire even when the device is offline. When connectivity is restored, dose-log data must sync automatically to the backend.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-stock-end-alert-two-days-before-the-calculated-end-date-of-a-medicine-strip-send-a-push-notification-warning-the-user-that-stock-is-running-low-when-remaining-tablet-count-reaches-zero-display-an-in-app-popup-asking-the-user-to-choose-continue-cycle-reset-stock-and-keep-tracking-or-end-cycle-move-medicine-to-history-with-a-final-status",
+      "title": "Implement a stock-end alert: two days before the calculated end date of a medicine strip, send a push notification warning the user that stock is running low. When remaining tablet count reaches zero, display an in-app popup asking the user to choose 'Continue Cycle' (reset stock and keep tracking) or 'End Cycle' (move medicine to History with a final status).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-emergency-sms-trigger-when-the-user-misses-three-consecutive-doses-for-any-medicine-the-app-must-automatically-trigger-an-sms-alert-to-the-hardcoded-emergency-contact-number-7980442821-with-the-exact-message-medicine-not-taken-for-3-consecutive-doses-please-check-immediately",
+      "title": "Implement an emergency SMS trigger: when the user misses three consecutive doses for any medicine, the app must automatically trigger an SMS alert to the hardcoded emergency contact number 7980442821 with the exact message: 'Medicine not taken for 3 consecutive doses. Please check immediately.'",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-automatic-weekly-reports-stored-in-the-reports-collection-containing-total-scheduled-doses-doses-taken-on-time-doses-missed-adherence-percentage-and-current-streak-count-make-reports-viewable-inside-the-app-and-downloadable-shareable-as-a-pdf-file-reports-must-update-automatically-without-requiring-manual-calculation",
+      "title": "Generate automatic weekly reports stored in the Reports collection, containing: total scheduled doses, doses taken on time, doses missed, adherence percentage, and current streak count. Make reports viewable inside the app and downloadable/shareable as a PDF file. Reports must update automatically without requiring manual calculation.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-history-section-that-lists-all-previously-added-medicines-with-their-start-date-end-date-and-completion-status-categorized-as-completed-successfully-stopped-midway-or-frequently-missed-users-must-be-able-to-restart-any-previous-medicine-cycle-from-this-section-which-pre-fills-the-add-medicine-form-with-the-historical-data",
+      "title": "Build a History section that lists all previously added medicines with their start date, end date, and completion status categorized as Completed Successfully, Stopped Midway, or Frequently Missed. Users must be able to restart any previous medicine cycle from this section, which pre-fills the Add Medicine form with the historical data.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-smart-pill-scanner-feature-the-user-can-upload-an-image-from-camera-or-gallery-the-frontend-must-process-the-image-to-detect-circular-tablet-shapes-and-count-visible-tablets-and-attempt-ocr-to-extract-the-medicine-name-if-visible-text-is-present-display-a-confirmation-screen-showing-the-detected-tablet-count-and-detected-medicine-name-allowing-the-user-to-confirm-or-manually-edit-before-saving-to-the-add-medicine-flow",
+      "title": "Build a Smart Pill Scanner feature: the user can upload an image from camera or gallery; the frontend must process the image to detect circular tablet shapes and count visible tablets, and attempt OCR to extract the medicine name if visible text is present. Display a confirmation screen showing the detected tablet count and detected medicine name, allowing the user to confirm or manually edit before saving to the Add Medicine flow.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-home-screen-displaying-today-s-scheduled-medicines-a-circular-progress-indicator-for-daily-completion-percentage-remaining-tablet-count-per-medicine-and-overall-adherence-percentage-implement-bottom-navigation-with-four-tabs-home-history-weekly-report-and-profile",
+      "title": "Build the Home screen displaying: today's scheduled medicines, a circular progress indicator for daily completion percentage, remaining tablet count per medicine, and overall adherence percentage. Implement bottom navigation with four tabs: Home, History, Weekly Report, and Profile.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-apply-a-consistent-visual-theme-optimized-for-all-age-groups-especially-elderly-users-large-readable-fonts-minimum-16sp-base-soft-pastel-colors-with-high-contrast-minimal-distraction-free-layout-smooth-micro-animations-for-transitions-and-full-dark-mode-support-apply-this-theme-uniformly-across-all-screens-and-components",
+      "title": "Design and apply a consistent visual theme optimized for all age groups, especially elderly users: large readable fonts (minimum 16sp base), soft pastel colors with high contrast, minimal distraction-free layout, smooth micro-animations for transitions, and full dark mode support. Apply this theme uniformly across all screens and components.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-developed-by-rounak-text-label-at-the-bottom-of-the-profile-screen-the-last-fourth-tab-placed-in-the-footer-area-below-all-existing-content",
+      "title": "Add a 'Developed by Rounak' text label at the bottom of the Profile screen (the last/fourth tab), placed in the footer area below all existing content.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Full authentication system: email/password and phone OTP sign-up/login with Firebase Auth",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Multi-device family sync: shared account access showing medicines, reports, missed doses, adherence across devices via Firestore real-time sync",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Medicine management: add medicine with name, photo, tablet count, dose fraction (1/1/2/1/3/1/4), times per day, reminder times; auto-calculate days remaining and update tablet count per dose",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Reminder notifications (local, offline-capable) with medicine name and image; action buttons: Taken, Take Now, Skip; intelligent reschedule on Skip; streak and adherence tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Emergency SMS alert: auto-send SMS to hardcoded number 7980442821 when 3 consecutive doses are missed",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Stock-end notification: push alert 2 days before medicine stock runs out; popup on zero stock asking Continue Cycle or End Cycle",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Weekly report: auto-calculated doses scheduled/taken/missed, adherence %, streak; viewable in-app and downloadable/shareable as PDF",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "History section: past medicines with start/end dates and status (Completed, Stopped Midway, Frequently Missed); ability to restart any previous cycle",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Smart Pill Scanner: camera/gallery image upload, AI detection of circular tablet shapes for count, OCR for medicine name extraction, confirmation/edit screen before saving",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Home screen: today's medicines, circular daily progress indicators, remaining tablet counters, overall adherence %; bottom nav: Home, History, Weekly Report, Profile",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Structure the backend Firestore database with the following top-level collections: Users, Medicines, DoseLogs, Reports, and History. Each collection must use scalable document schemas that support future extensions (multiple emergency contacts, multilingual fields, AI metadata).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "B. Medico",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

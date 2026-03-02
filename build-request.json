@@ -1,0 +1,39 @@
+{
+  "kind": "build_request",
+  "title": "Add 'Developed by Rounak' credit to Profile screen footer",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "text": "Add a 'Developed by Rounak' text label at the bottom of the Profile screen (the last/fourth tab), placed in the footer area below all existing content.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "on the Last page buttom section add a word \"Developed by Rounak \""
+        ]
+      },
+      "acceptanceCriteria": [
+        "The text 'Developed by Rounak' is visible at the bottom of the Profile screen.",
+        "The text is styled consistently with the app's existing theme (soft pastel palette, Nunito font, appropriate muted color).",
+        "The label does not overlap or obscure any existing Profile screen content or the bottom navigation bar.",
+        "The credit text is present in both light and dark mode."
+      ]
+    }
+  ],
+  "constraints": [
+    "Only modify frontend/src/components/profile/ProfileScreen.tsx.",
+    "Do not alter any immutable paths or backend files."
+  ],
+  "nonGoals": [
+    "Changing any other screen or component.",
+    "Adding developer credits to any screen other than the Profile screen.",
+    "Any backend changes."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
